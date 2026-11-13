@@ -1,5 +1,7 @@
 # tcat-data-standard
 
+**tcat** stands for **Traceable Campaigns, Artifacts and Tools** (born from transient catalysis). This is its standard for artifacts: what a valid dataset is.
+
 > ### New here?
 >
 > **Depositing data?** Don't start with this document. Run
