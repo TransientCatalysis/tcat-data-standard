@@ -107,6 +107,19 @@ def _canonical(obj: Any) -> Any:
     )
 
 
+def _hashed_input(value: str) -> str:
+    """The form of one input that enters the digest: an artifact id or ``art://``
+    reference loses its date segment; any other string passes through unchanged."""
+    text = str(value)
+    ref = ARTIFACT_REF_RE.match(text)
+    body = ref.group("id") if ref else text
+    m = ARTIFACT_ID_RE.match(body)
+    if not m:
+        return text
+    dateless = f"{m.group('tool')}-{m.group('name')}-{m.group('hash')}"
+    return f"art://{dateless}" if ref else dateless
+
+
 def compute_artifact_hash(
     *,
     tool_name: str,
@@ -132,11 +145,17 @@ def compute_artifact_hash(
     docstring fix -- invalidated every cached artifact, which would make the
     cache useless and push people to work around it. The version is the promise;
     the sha is the audit trail.
+
+    An input that is an artifact id (or an ``art://`` reference to one) enters
+    the digest WITHOUT its date segment. The date records when a parent was
+    minted, not what it is: hashing it made every derived id depend on the
+    calendar day its parents were recomputed, so the same computation re-run on
+    another day got a different id (found 2026-12-04, standard 0.13.0).
     """
     payload = {
         "tool_name": tool_name,
         "tool_version": tool_version,
-        "inputs": list(inputs),
+        "inputs": [_hashed_input(i) for i in inputs],
         "parameters": _canonical(parameters or {}),
     }
     blob = json.dumps(

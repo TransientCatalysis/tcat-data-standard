@@ -191,3 +191,23 @@ def test_human_prefix_carries_no_authority():
     a = make_artifact_id(tool="fit", name="x", when="2026-09-01", **common)
     b = make_artifact_id(tool="conc", name="y", when="2026-09-01", **common)
     assert parse_artifact_id(a).short_hash == parse_artifact_id(b).short_hash
+
+
+def test_parent_date_does_not_enter_the_digest():
+    """Same computation, parents minted on different days: same child id (0.13.0)."""
+    from tcat_data.ids import compute_artifact_hash, make_artifact_id
+
+    a = "canon-run-a-2026-11-13-286b50"
+    b = "canon-run-a-2026-12-04-286b50"
+    kw = dict(tool_name="tcat-calibrate", tool_version="0.2.0", parameters={"x": 1})
+    assert compute_artifact_hash(inputs=[a], **kw) == compute_artifact_hash(inputs=[b], **kw)
+    assert compute_artifact_hash(inputs=["art://" + a], **kw) == compute_artifact_hash(inputs=["art://" + b], **kw)
+    # the parent's content hash still matters, and so does its tool/name
+    assert compute_artifact_hash(inputs=[a], **kw) != compute_artifact_hash(inputs=["canon-run-a-2026-11-13-286b51"], **kw)
+    assert compute_artifact_hash(inputs=[a], **kw) != compute_artifact_hash(inputs=["canon-run-b-2026-11-13-286b50"], **kw)
+    # non-id inputs pass through unchanged
+    assert compute_artifact_hash(inputs=["not-an-id"], **kw) != compute_artifact_hash(inputs=["not-an-id2"], **kw)
+    # the child's own date is cosmetic, as before
+    c1 = make_artifact_id(tool="conc", name="run-a", when="2026-11-13", inputs=[a], **kw)
+    c2 = make_artifact_id(tool="conc", name="run-a", when="2026-12-04", inputs=[b], **kw)
+    assert c1.rsplit("-", 1)[1] == c2.rsplit("-", 1)[1]

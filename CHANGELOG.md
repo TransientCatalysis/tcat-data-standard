@@ -5,6 +5,10 @@ version beside it (they have been separate numbers since 0.6.1); each heading no
 read from the release commits. The 2026-11-12 entry is a package release that leaves the
 standards at 0.12.0.
 
+## Package 0.13.0 (standards 0.13.0) — date-free parent hashing (2026-12-04)
+
+**Normative: a parent's date no longer enters a child's id** (`tcat_data.ids`, STANDARD.md "The hash rule is normative"). `compute_artifact_hash` hashes each input artifact id, or `art://` reference, without its `YYYY-MM-DD` segment; other inputs pass through unchanged. Before, the same computation re-run on another day minted a different id for every derived artifact, because each parent id carried the day it was recomputed; the clean-room re-run of the synthetic example on 2026-12-04 reproduced every number and every raw-data id but changed every calibration, band and fit id. Every derived id changes once. Raw-data ids do not. A stochastic parent's realizations from different days now give their children one id. Schema unchanged (0.9.0). Decided by the PI 2026-12-04.
+
 ## Package 0.12.0 (standards 0.12.0, unchanged) — tooling, not standards (2026-11-12)
 
 **Packaging, ready for an index (no upload yet).** The version is single-sourced from
