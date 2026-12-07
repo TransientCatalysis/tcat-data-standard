@@ -5,6 +5,17 @@ version beside it (they have been separate numbers since 0.6.1); each heading no
 read from the release commits. The 2026-11-12 entry is a package release that leaves the
 standards at 0.12.0.
 
+## Unreleased — schema 0.10.0: pair fractions between site types (proposed 2026-12-07; awaits the PI's written approval)
+
+**Schema `0.10.0` is minted and `0.9.0` is frozen** (checksum manifest `tests/data/schema-0.9.0-frozen.sha256.json`). Additive and optional: every 0.9.0 record means the same under 0.10.0. The standards version (0.13.0) and the package version (0.13.0) are deliberately NOT moved here; whether this schema change also moves the standards version is the PI's call when approving (every earlier schema mint did move it).
+
+- **`mechanism.site_pairs`** (model-spec): for a mechanism on several site types, `{"sites": [a, b], "fraction": c}` entries giving c_ab, the fraction of all ORDERED neighbour pairs, per total site, that are (a, b). A two-site step on the ordered placement (a, b) has its rate per total site weighted by c_ab in both directions; a one-site step on type a by the site fraction f_a (`sites[].density`, normalised). Pair counts rather than per-site neighbour shares, because shares w(b|a) balance against w(a|b) only when the types have equal coordination, and step and hollow sites do not. Random mixing is c_ab = f_a f_b; segregated is c_aa = f_a, c_ab = 0.
+- **Validator** (`_site_pair_errors`, errors): every name a declared site; c_ab = c_ba within 1e-9 (either order once, or both equal; an ordered pair given twice is an error); the ordered pairs sum to 1 within 1e-9, a hetero pair counting once in each order. 0 <= c <= 1 and the two-site shape are schema rules.
+- **Descriptions** for `sites[].name` (the typed free-site token, `*s`, in equations of a multi-site mechanism), `sites[].density` (normalised to the site fractions that weight rates) and `adsorbates[].site` (coverage is a fraction of that type).
+- **Example** `examples/model-spec-rwgs-two-site.json`: the reverse water-gas shift on step and hollow sites with an illustrative lattice count (f = 0.2/0.8, c_ss = c_sh = 0.125, c_hh = 0.625). Examples, fixtures and the skeleton's example documents regenerated (schema_version only).
+
+Spokes that have to do something: none. tcat-kinetics reads the field on its branch of the same name (multi-site mean-field kinetics); a specification using it declares 0.10.0 and validates only once this is merged.
+
 ## Package 0.13.0 (standards 0.13.0) — date-free parent hashing (2026-12-04)
 
 **Normative: a parent's date no longer enters a child's id** (`tcat_data.ids`, STANDARD.md "The hash rule is normative"). `compute_artifact_hash` hashes each input artifact id, or `art://` reference, without its `YYYY-MM-DD` segment; other inputs pass through unchanged. Before, the same computation re-run on another day minted a different id for every derived artifact, because each parent id carried the day it was recomputed; the clean-room re-run of the synthetic example on 2026-12-04 reproduced every number and every raw-data id but changed every calibration, band and fit id. Every derived id changes once. Raw-data ids do not. A stochastic parent's realizations from different days now give their children one id. Schema unchanged (0.9.0). Decided by the PI 2026-12-04.

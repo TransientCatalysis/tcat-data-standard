@@ -1,0 +1,265 @@
+{
+  "schema_version": "0.10.0",
+  "spec_id": "rwgs-7step-step-hollow",
+  "family": "microkinetic",
+  "name": "Reverse water-gas shift, seven steps on step and hollow sites",
+  "description": "ILLUSTRATIVE. Two site types: H on hollow sites, every other adsorbate on step sites. Coverages are fractions of their own site type; rates are per total site, weighted by the site fraction (one-site steps) or the ordered pair fraction (two-site steps). The site counts are an example of a lattice count, not a measured surface.",
+  "parameter_transform": "log10",
+  "mechanism": {
+    "sites": [
+      {
+        "name": "*s",
+        "density": 0.2,
+        "notes": "step site: one per illustrative cell of five"
+      },
+      {
+        "name": "*h",
+        "density": 0.8,
+        "notes": "hollow site: four per illustrative cell of five"
+      }
+    ],
+    "gas": [
+      {
+        "name": "CO2"
+      },
+      {
+        "name": "H2"
+      },
+      {
+        "name": "CO"
+      },
+      {
+        "name": "H2O"
+      }
+    ],
+    "adsorbates": [
+      {
+        "name": "CO2*s",
+        "site": "*s",
+        "composition": {
+          "C": 1,
+          "O": 2
+        }
+      },
+      {
+        "name": "H*h",
+        "site": "*h",
+        "composition": {
+          "H": 1
+        }
+      },
+      {
+        "name": "CO*s",
+        "site": "*s",
+        "composition": {
+          "C": 1,
+          "O": 1
+        }
+      },
+      {
+        "name": "O*s",
+        "site": "*s",
+        "composition": {
+          "O": 1
+        }
+      },
+      {
+        "name": "OH*s",
+        "site": "*s",
+        "composition": {
+          "O": 1,
+          "H": 1
+        }
+      },
+      {
+        "name": "H2O*s",
+        "site": "*s",
+        "composition": {
+          "H": 2,
+          "O": 1
+        }
+      }
+    ],
+    "steps": [
+      {
+        "equation": "CO2 + *s -> CO2*s",
+        "name": "R1 CO2 adsorption (step)",
+        "reversible": true
+      },
+      {
+        "equation": "H2 + 2 *h -> 2 H*h",
+        "name": "R2 H2 dissociative adsorption (hollow pair)",
+        "reversible": true
+      },
+      {
+        "equation": "CO + *s -> CO*s",
+        "name": "R3 CO adsorption (step)",
+        "reversible": true
+      },
+      {
+        "equation": "H2O + *s -> H2O*s",
+        "name": "R4 H2O adsorption (step)",
+        "reversible": true
+      },
+      {
+        "equation": "CO2*s + *s -> CO*s + O*s",
+        "name": "R5 CO2 dissociation (step pair)",
+        "reversible": true
+      },
+      {
+        "equation": "H2O*s + *h -> OH*s + H*h",
+        "name": "R6 H2O dissociation (step, hollow)",
+        "reversible": true
+      },
+      {
+        "equation": "OH*s + *h -> O*s + H*h",
+        "name": "R7 OH dissociation (step, hollow)",
+        "reversible": true
+      }
+    ],
+    "site_pairs": [
+      {
+        "sites": [
+          "*s",
+          "*s"
+        ],
+        "fraction": 0.125
+      },
+      {
+        "sites": [
+          "*s",
+          "*h"
+        ],
+        "fraction": 0.125
+      },
+      {
+        "sites": [
+          "*h",
+          "*h"
+        ],
+        "fraction": 0.625,
+        "notes": "16 ordered contacts per cell: 2 step-step, 2 step-hollow, 2 hollow-step, 10 hollow-hollow. Not random mixing (which would give 0.04, 0.16, 0.64)."
+      }
+    ],
+    "activity_basis": "partial_pressure",
+    "gas_constant_J_per_mol_K": 8.314
+  },
+  "free_parameters": [
+    {
+      "name": "k1",
+      "units": "log10(1/(bar s))",
+      "bounds": [
+        -8.0,
+        14.0
+      ]
+    },
+    {
+      "name": "k_1",
+      "units": "log10(1/s)",
+      "bounds": [
+        -8.0,
+        14.0
+      ]
+    },
+    {
+      "name": "k2",
+      "units": "log10(1/(bar s))",
+      "bounds": [
+        -8.0,
+        14.0
+      ]
+    },
+    {
+      "name": "k_2",
+      "units": "log10(1/s)",
+      "bounds": [
+        -8.0,
+        14.0
+      ]
+    },
+    {
+      "name": "k3",
+      "units": "log10(1/(bar s))",
+      "bounds": [
+        -8.0,
+        14.0
+      ]
+    },
+    {
+      "name": "k_3",
+      "units": "log10(1/s)",
+      "bounds": [
+        -8.0,
+        14.0
+      ]
+    },
+    {
+      "name": "k4",
+      "units": "log10(1/(bar s))",
+      "bounds": [
+        -8.0,
+        14.0
+      ]
+    },
+    {
+      "name": "k_4",
+      "units": "log10(1/s)",
+      "bounds": [
+        -8.0,
+        14.0
+      ]
+    },
+    {
+      "name": "k5",
+      "units": "log10(1/s)",
+      "bounds": [
+        -8.0,
+        14.0
+      ]
+    },
+    {
+      "name": "k_5",
+      "units": "log10(1/s)",
+      "bounds": [
+        -8.0,
+        14.0
+      ]
+    },
+    {
+      "name": "k6",
+      "units": "log10(1/s)",
+      "bounds": [
+        -8.0,
+        14.0
+      ]
+    },
+    {
+      "name": "k_6",
+      "units": "log10(1/s)",
+      "bounds": [
+        -8.0,
+        14.0
+      ]
+    },
+    {
+      "name": "k7",
+      "units": "log10(1/s)",
+      "bounds": [
+        -8.0,
+        14.0
+      ]
+    },
+    {
+      "name": "k_7",
+      "units": "log10(1/s)",
+      "bounds": [
+        -8.0,
+        14.0
+      ]
+    }
+  ],
+  "reaction_system": "reverse water-gas shift",
+  "access_status": "public",
+  "license": "CC-BY-4.0",
+  "notes": "Equations are ordered placements: R6 is the placement (step, hollow) and carries c_sh; a mirror placement (H2O*h + *s) would be a separate step. A step whose two sites do the same thing on two different types (H2 + *s + *h) has two ordered placements and is listed twice."
+}
