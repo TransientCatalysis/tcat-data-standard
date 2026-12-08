@@ -5,9 +5,9 @@ version beside it (they have been separate numbers since 0.6.1); each heading no
 read from the release commits. The 2026-11-12 entry is a package release that leaves the
 standards at 0.12.0.
 
-## Unreleased — schema 0.10.0: pair fractions between site types (proposed 2026-12-07; awaits the PI's written approval)
+## Package 0.14.0 (standards 0.14.0) — schema 0.10.0: pair fractions between site types (2026-12-08)
 
-**Schema `0.10.0` is minted and `0.9.0` is frozen** (checksum manifest `tests/data/schema-0.9.0-frozen.sha256.json`). Additive and optional: every 0.9.0 record means the same under 0.10.0. The standards version (0.13.0) and the package version (0.13.0) are deliberately NOT moved here; whether this schema change also moves the standards version is the PI's call when approving (every earlier schema mint did move it).
+**Schema `0.10.0` is minted and `0.9.0` is frozen** (checksum manifest `tests/data/schema-0.9.0-frozen.sha256.json`). Additive and optional: every 0.9.0 record means the same under 0.10.0. The standards version and the package version both move to 0.14.0, as at every earlier schema mint (approved by the PI 2026-12-08).
 
 - **`mechanism.site_pairs`** (model-spec): for a mechanism on several site types, `{"sites": [a, b], "fraction": c}` entries giving c_ab, the fraction of all ORDERED neighbour pairs, per total site, that are (a, b). A two-site step on the ordered placement (a, b) has its rate per total site weighted by c_ab in both directions; a one-site step on type a by the site fraction f_a (`sites[].density`, normalised). Pair counts rather than per-site neighbour shares, because shares w(b|a) balance against w(a|b) only when the types have equal coordination, and step and hollow sites do not. Random mixing is c_ab = f_a f_b; segregated is c_aa = f_a, c_ab = 0.
 - **Validator** (`_site_pair_errors`, errors): every name a declared site; c_ab = c_ba within 1e-9 (either order once, or both equal; an ordered pair given twice is an error); the ordered pairs sum to 1 within 1e-9, a hetero pair counting once in each order. 0 <= c <= 1 and the two-site shape are schema rules.
