@@ -836,6 +836,81 @@ def build_model_spec_thermo() -> dict:
     }
 
 
+def build_model_spec_rwgs_two_site() -> dict:
+    """A mechanism on TWO site types: the reverse water-gas shift on step and hollow sites.
+
+    Shows `mechanism.site_pairs`, the typed free-site syntax (`*s`, `*h`) and a
+    two-site step whose two sites are of different types (H2O*s + *h). The
+    site counts are illustrative -- a cell with one step and four hollow sites,
+    each step site touching two step and two hollow sites, each hollow site
+    three neighbours -- and describe no measured surface.
+    """
+    names = [("CO2", "CO2*s", "*s", {"C": 1, "O": 2}), ("H", "H*h", "*h", {"H": 1}),
+             ("CO", "CO*s", "*s", {"C": 1, "O": 1}), ("O", "O*s", "*s", {"O": 1}),
+             ("OH", "OH*s", "*s", {"O": 1, "H": 1}), ("H2O", "H2O*s", "*s", {"H": 2, "O": 1})]
+    steps = [
+        ("CO2 + *s -> CO2*s", "R1 CO2 adsorption (step)"),
+        ("H2 + 2 *h -> 2 H*h", "R2 H2 dissociative adsorption (hollow pair)"),
+        ("CO + *s -> CO*s", "R3 CO adsorption (step)"),
+        ("H2O + *s -> H2O*s", "R4 H2O adsorption (step)"),
+        ("CO2*s + *s -> CO*s + O*s", "R5 CO2 dissociation (step pair)"),
+        ("H2O*s + *h -> OH*s + H*h", "R6 H2O dissociation (step, hollow)"),
+        ("OH*s + *h -> O*s + H*h", "R7 OH dissociation (step, hollow)"),
+    ]
+    constants = []
+    for i in range(1, len(steps) + 1):
+        constants += [f"k{i}", f"k_{i}"]
+    return {
+        "schema_version": CURRENT_SCHEMA_VERSION,
+        "spec_id": "rwgs-7step-step-hollow",
+        "family": "microkinetic",
+        "name": "Reverse water-gas shift, seven steps on step and hollow sites",
+        "description": (
+            "ILLUSTRATIVE. Two site types: H on hollow sites, every other adsorbate on "
+            "step sites. Coverages are fractions of their own site type; rates are per "
+            "total site, weighted by the site fraction (one-site steps) or the ordered "
+            "pair fraction (two-site steps). The site counts are an example of a lattice "
+            "count, not a measured surface."),
+        "parameter_transform": "log10",
+        "mechanism": {
+            "sites": [
+                {"name": "*s", "density": 0.2,
+                 "notes": "step site: one per illustrative cell of five"},
+                {"name": "*h", "density": 0.8,
+                 "notes": "hollow site: four per illustrative cell of five"},
+            ],
+            "gas": [{"name": "CO2"}, {"name": "H2"}, {"name": "CO"}, {"name": "H2O"}],
+            "adsorbates": [{"name": n, "site": site, "composition": comp}
+                           for _, n, site, comp in names],
+            "steps": [{"equation": eq, "name": label, "reversible": True}
+                      for eq, label in steps],
+            "site_pairs": [
+                {"sites": ["*s", "*s"], "fraction": 0.125},
+                {"sites": ["*s", "*h"], "fraction": 0.125},
+                {"sites": ["*h", "*h"], "fraction": 0.625,
+                 "notes": "16 ordered contacts per cell: 2 step-step, 2 step-hollow, "
+                          "2 hollow-step, 10 hollow-hollow. Not random mixing (which "
+                          "would give 0.04, 0.16, 0.64)."},
+            ],
+            "activity_basis": "partial_pressure",
+            "gas_constant_J_per_mol_K": 8.314,
+        },
+        "free_parameters": [
+            {"name": n, "units": "log10(1/(bar s))" if n in ("k1", "k2", "k3", "k4") else "log10(1/s)",
+             "bounds": [-8.0, 14.0]}
+            for n in constants
+        ],
+        "reaction_system": "reverse water-gas shift",
+        "access_status": "public",
+        "license": "CC-BY-4.0",
+        "notes": (
+            "Equations are ordered placements: R6 is the placement (step, hollow) and "
+            "carries c_sh; a mirror placement (H2O*h + *s) would be a separate step. A "
+            "step whose two sites do the same thing on two different types (H2 + *s + "
+            "*h) has two ordered placements and is listed twice."),
+    }
+
+
 def build_publication(dataset_id: str, model_id: str) -> dict:
     """A synthetic publication record, showing the traceability direction.
 
@@ -1339,6 +1414,7 @@ def main() -> None:
     spec_axial_irrev = build_model_spec_axial_irreversible()
     spec_axial_psu = build_model_spec_axial_psu()
     spec_axial_thermo = build_model_spec_axial_thermo()
+    spec_rwgs_two_site = build_model_spec_rwgs_two_site()
     campaign = build_campaign(dataset["dataset_id"], model["model_id"])
     publication = build_publication(dataset["dataset_id"], model["model_id"])
     ensemble = build_uncertainty_ensemble()
@@ -1361,6 +1437,7 @@ def main() -> None:
         ("model-spec-co-ox-axial-irreversible.json", spec_axial_irrev),
         ("model-spec-co-ox-axial-psu.json", spec_axial_psu),
         ("model-spec-co-ox-axial-thermo.json", spec_axial_thermo),
+        ("model-spec-rwgs-two-site.json", spec_rwgs_two_site),
         ("publication-example.json", publication),
         ("campaign-example.json", campaign),
     ):

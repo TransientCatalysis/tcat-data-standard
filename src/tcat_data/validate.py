@@ -429,6 +429,9 @@ def _structural_errors(document: Any, kind: str) -> list[Problem]:
         if p:
             out.append(p)
 
+    if kind == "model-spec":
+        out.extend(_site_pair_errors(document.get("mechanism")))
+
     if kind == "provenance":
         out.extend(_artifact_id_problems(document.get("artifact_id"), "/artifact_id"))
     elif isinstance(document.get("provenance"), (dict, str)):
@@ -438,6 +441,69 @@ def _structural_errors(document: Any, kind: str) -> list[Problem]:
         else:
             out.extend(_artifact_id_problems(prov, "/provenance"))
 
+    return out
+
+
+#: Absolute tolerance on `mechanism.site_pairs` symmetry and on its sum over
+#: ordered pairs. Pair fractions are counts over a lattice cell, so a sum that
+#: misses one by more than rounding is a miscount, not noise.
+SITE_PAIR_TOLERANCE = 1e-9
+
+
+def _site_pair_errors(mechanism: Any) -> list[Problem]:
+    """The rules of `mechanism.site_pairs` that JSON Schema cannot state.
+
+    Each entry is c_ab, the fraction of all ORDERED neighbour pairs that are
+    (a, b). Counted pairs are symmetric -- every a-b contact is one (a, b) and
+    one (b, a) ordered pair -- and the ordered pairs sum to one, so an entry
+    for two different types given once stands for both orders. Errors, not
+    warnings: a pair table that breaks either rule weights two-site rates
+    with numbers that describe no lattice, and the model it specifies is not
+    the one its author counted.
+    """
+    out: list[Problem] = []
+    if not isinstance(mechanism, dict):
+        return out
+    entries = mechanism.get("site_pairs")
+    if not isinstance(entries, list) or not entries:
+        return out
+    declared = {s.get("name") for s in mechanism.get("sites") or [] if isinstance(s, dict)}
+    pairs: dict[tuple[str, str], float] = {}
+    given: set[tuple[str, str]] = set()
+    for n, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            continue
+        sites, fraction = entry.get("sites"), entry.get("fraction")
+        if (not isinstance(sites, list) or len(sites) != 2
+                or not all(isinstance(x, str) for x in sites)
+                or not isinstance(fraction, (int, float)) or isinstance(fraction, bool)):
+            continue                                   # the schema names these
+        a, b = sites
+        pointer = f"/mechanism/site_pairs/{n}"
+        unknown = [x for x in (a, b) if x not in declared]
+        if unknown:
+            out.append(Problem(f"{pointer}/sites",
+                               f"{unknown} not among the declared sites {sorted(declared)}"))
+            continue
+        if (a, b) in given:
+            out.append(Problem(pointer, f"the ordered pair ({a}, {b}) is given twice"))
+            continue
+        given.add((a, b))
+        if (b, a) in pairs and abs(pairs[(b, a)] - float(fraction)) > SITE_PAIR_TOLERANCE:
+            out.append(Problem(
+                pointer,
+                f"({a}, {b}) = {fraction} but ({b}, {a}) = {pairs[(b, a)]}. Ordered pair "
+                "fractions are symmetric: every a-b contact is one ordered pair each way, "
+                "so give the pair once or give both orders the same fraction"))
+            continue
+        pairs[(a, b)] = pairs[(b, a)] = float(fraction)
+    total = sum(pairs.values())
+    if pairs and abs(total - 1.0) > SITE_PAIR_TOLERANCE:
+        out.append(Problem(
+            "/mechanism/site_pairs",
+            f"the ordered pair fractions sum to {total:.12g} (a pair of two different site "
+            "types counts once in each order); they are fractions of all ordered "
+            "neighbour pairs and must sum to 1"))
     return out
 
 

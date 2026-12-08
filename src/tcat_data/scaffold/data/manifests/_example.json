@@ -9,7 +9,7 @@
     "",
     "Then: tcat-validate dataset manifests/<this file>"
   ],
-  "schema_version": "0.9.0",
+  "schema_version": "0.10.0",
   "dataset_id": "REPLACE-lab-system-run-001",
   "batch_id": "REPLACE-one-synthesis-batch-or-beamtime",
   "lineage_id": "REPLACE-groups-data-sharing-a-provenance-chain",
