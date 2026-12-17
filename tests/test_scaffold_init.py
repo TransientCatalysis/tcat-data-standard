@@ -34,6 +34,27 @@ def test_init_materialises_the_data_skeleton_and_fills_it(tmp_path):
     assert "tcat-spoke init --kind data" in (root / "START-HERE.md").read_text()
 
 
+def test_a_data_spoke_licence_is_the_unedited_cc_by_legal_code_and_the_readme_names_the_holder(tmp_path):
+    """GitHub's licence detector recognises CC BY 4.0 only from the legal code
+    itself; a short notice with prose around it was reported as "Other". The legal
+    code has no slot for a copyright holder, so init fills the holder into the
+    README's `## License` section, where `tcat-spoke check` can see it."""
+    root = tmp_path / "licensed-data"
+    assert tcat_spoke(["init", str(root), "--kind", "data", "--answers",
+                       _answers(tmp_path, spoke_id="licensed-data", kind="data", name="Licensed data")]) == 0
+    from tcat_data import scaffold
+    licence = (root / "LICENSE").read_text(encoding="utf-8")
+    assert licence == (scaffold.source("data") / "LICENSE").read_text(encoding="utf-8"), "LICENSE must reach the spoke unedited"
+    assert licence.startswith("Attribution 4.0 International\n")
+    assert "Creative Commons Attribution 4.0 International Public License" in licence
+    assert "Copyright (c)" not in licence and "[YOUR LAB / INSTITUTION]" not in licence
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    section = readme.split("\n## License\n", 1)[1].split("\n## ", 1)[0]
+    assert "Copyright (c) 2026 Example University" in section
+    assert "CC-BY-4.0" in section and "WHY THIS DEFAULT" not in licence
+    assert tcat_spoke(["check", str(root)]) == 0
+
+
 def test_a_new_directory_needs_a_kind(tmp_path, capsys):
     assert tcat_spoke(["init", str(tmp_path / "new"), "--answers", _answers(tmp_path, spoke_id="new", kind="data")]) == 1
     assert "--kind" in capsys.readouterr().err

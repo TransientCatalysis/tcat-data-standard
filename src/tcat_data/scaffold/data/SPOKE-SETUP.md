@@ -26,7 +26,7 @@ Repository visibility is a coarse gate; the fine-grained one is each dataset's `
 
 ## 3. Check what init filled in
 
-`tcat-spoke init` wrote `.tcat-spoke.json`, filled the README, `CITATION.cff` and `LICENSE` placeholders it could, and generated `.github/CODEOWNERS`. `tcat-spoke check .` names, by file and line, anything it could not fill. Then:
+`tcat-spoke init` wrote `.tcat-spoke.json`, filled the README (including the copyright line in its `## License` section) and `CITATION.cff` placeholders it could, and generated `.github/CODEOWNERS`. `tcat-spoke check .` names, by file and line, anything it could not fill. Then:
 
 - `README.md` — make it describe your data
 - `.standard-version` — leave as-is unless you have a reason
@@ -146,7 +146,7 @@ link is one the project's data-management plan explicitly commits to.
 [ ] Visibility matches what the data's release terms allow
 [ ] tcat-spoke check . is clean
 [ ] .tcat-spoke.json layout matches where things are
-[ ] LICENSE copyright filled in
+[ ] README `## License` copyright line filled in
 [ ] Site registered in tcat-index, with an honest egress value
 [ ] First calibration written in the TIME-INDEXED form
 [ ] calibration_id generated, not hand-written
