@@ -441,6 +441,14 @@ def _fill_owner(root: Path, manifest: dict[str, Any], owner: str) -> list[Path]:
     Links to the standards are left alone; they are where the toolchain lives
     whoever owns the spoke. Runs before the citation and pyproject fills, which
     would otherwise have written the home org into the url first.
+
+    Where the copyright line lives depends on the kind. A tool or campaign
+    skeleton's MIT `LICENSE` carries it, so `LICENSE*` stays a target here. A data
+    skeleton's `LICENSE` is the unedited CC BY 4.0 legal code, which has no slot
+    for a holder (and must not be edited, or GitHub stops recognising it), so a
+    data spoke names its holder in the README's `## License` section; that file
+    is reached through the `.md` suffix, and its `[YOUR LAB / INSTITUTION]`
+    placeholder is filled by `_fill_placeholders` and flagged by `tcat-spoke check`.
     """
     import datetime
 

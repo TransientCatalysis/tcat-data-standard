@@ -72,6 +72,25 @@ Register the **sample first**. A dataset whose `sample_id` does not resolve prod
 
 `.standard-version` records which schema version this spoke is written against — or `standard_version` in `.tcat-spoke.json` if you keep a manifest, which takes precedence. Bump it deliberately, never automatically: old versions are retained forever, so there is no deadline and no benefit to being current.
 
+## License
+
+Copyright (c) 2026 [YOUR LAB / INSTITUTION]
+
+The data in this repository is licensed under the Creative Commons Attribution 4.0
+International license (SPDX `CC-BY-4.0`). `LICENSE` holds the full legal code, unedited so
+that it stays recognisable as CC BY 4.0; the human-readable deed is at
+https://creativecommons.org/licenses/by/4.0/. The legal code has no slot for a copyright
+holder, so the holder is named here.
+
+**Why this default.** The project DMSP sets CC-BY-4.0 as the default for public datasets,
+with CC0-1.0 where unrestricted reuse is preferred and permitted. Every dataset also carries
+its own `license` field, which is what actually governs it -- `LICENSE` is the
+repository-level default.
+
+**On release.** Data is released no later than publication of the paper it supports. Until
+then a dataset's `access_status` is `internal` or `staged`, and this repository is not
+public. Changing `LICENSE` or this section does not change the field; change the field.
+
 ## Contacts
 
 | | |
