@@ -1,0 +1,15 @@
+{
+  "calibration.schema.json": "8c2384121c951a39634c4b8211993fd68822c08f598e3e17d06adf1f128f55cf",
+  "campaign.schema.json": "f54e928b1c6c711354f7d2ddb6826470d9cb85f2fafa84313426a2b469ef703d",
+  "dataset.schema.json": "ba92496f8a9918f8540f7200f737163e63abc81250ba9a22582ea2e2be1df71e",
+  "defs/common.schema.json": "6c3a3ce6392a731539d81e0b7e88afe0970d06a684c9ed0aa9c5f598ba869fb3",
+  "manifest-entry.schema.json": "18b098e57c811cb38f2b9a718bf38c24e101bf5a29c790de2f19a0e14af85138",
+  "model-spec.schema.json": "db84cc0af2d2a52669f3b867de3a5a5768b537822d2a4c945afa80814833b79c",
+  "model.schema.json": "687ae4464ab52d82235402fe8faaf5276bbac1c10edacdbd32a422eab16aca6d",
+  "protocol.schema.json": "4268e2a042fd4fb7f7843477549a73c916aca9696a4a59a349676e86d7f823d9",
+  "provenance.schema.json": "6c3e565c51ceb9bbeca8e91f094f61bdc133b7b88031ef650a95e70e71f6ce86",
+  "publication.schema.json": "e35c5dad4f69f592115506a3c245f38d836bed73a40a717afa1d0e6ff08b7596",
+  "sample.schema.json": "b4c710a6c00c99e36a86b5e2f5daf2689a95f3b1bfb91747d63396d1dc7cb0a4",
+  "spoke.schema.json": "3cd4b39979be07f312a14f91563e48f6e6c2020335fe70ef0c51ea329c229442",
+  "uncertainty-ensemble.schema.json": "495ecc52657bfe1be866f5fdc32f69f0c2867714124fe5faea00577c3b7b4533"
+}

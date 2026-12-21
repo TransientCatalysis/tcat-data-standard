@@ -5,6 +5,17 @@ version beside it (they have been separate numbers since 0.6.1); each heading no
 read from the release commits. The 2026-11-12 entry is a package release that leaves the
 standards at 0.12.0.
 
+## Unreleased — schema 0.11.0: a pin may name a third-party Python package (proposed 2026-12-21; awaits the PI's written approval)
+
+**Schema `0.11.0` is minted and `0.10.0` is frozen** (checksum manifest `tests/data/schema-0.10.0-frozen.sha256.json`). Additive and optional: every 0.10.0 record means the same under 0.11.0. Requested for John Kitchin's discopt campaign (`tcat-campaign-identifiability-discopt`), whose record could name discopt, discopt-doe and discopt-mkm only as bare strings.
+
+- **`campaign.spokes[].version` accepts a PEP 440 version** through the new def `package_version` (`defs/common.schema.json`): semver, or a PEP 440 public version in canonical form (`0.17.1.dev0`, `2.0rc1`, `1.4.post2`, `1!3.0`). Python packages are versioned by PEP 440, not semver, so a third-party library could not be pinned. Only the canonical spelling is accepted, because a pin is compared as the literal string it was written from; a local `+label` names a build rather than a release and is refused. `semver` itself is unchanged and still types every schema version.
+- **`campaign.spokes[].import`** (optional, library pins): the Python import name when it is not the pin's name with `-` replaced by `_`, e.g. `discopt.doe` for discopt-doe, a plugin installed as a namespace subpackage. A dotted module path. Absent, the import name is derived as before.
+- **Validator** (advisory): `import` on a pin whose kind is not `library` is a warning (it is ignored there: a tool pin is checked by running its command), never an error.
+- Examples, fixtures and the skeleton's example documents regenerated (schema_version only).
+
+Spokes that have to do something: none. `tcat-campaign-standard` reads `import` (its own PR); a record using either addition declares 0.11.0 and validates only once this is merged.
+
 ## Package 0.14.0 (standards 0.14.0) — schema 0.10.0: pair fractions between site types (2026-12-08)
 
 **Schema `0.10.0` is minted and `0.9.0` is frozen** (checksum manifest `tests/data/schema-0.9.0-frozen.sha256.json`). Additive and optional: every 0.9.0 record means the same under 0.10.0. The standards version and the package version both move to 0.14.0, as at every earlier schema mint (approved by the PI 2026-12-08).
