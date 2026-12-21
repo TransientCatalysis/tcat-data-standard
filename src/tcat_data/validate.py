@@ -1179,6 +1179,21 @@ def _advisory_checks(document: Any, kind: str, version: str) -> list[Problem]:
                 )
             )
 
+    if kind == "campaign":
+        # A warning, not an error: `import` on a tool or data pin is not wrong
+        # about anything, it is ignored -- a tool pin is checked by running its
+        # command, a data pin is not checked -- and a field that is silently
+        # ignored is one its writer believes is doing something.
+        for i, entry in enumerate(document.get("spokes") or []):
+            if isinstance(entry, dict) and "import" in entry and entry.get("kind", "tool") != "library":
+                out.append(
+                    Problem(
+                        f"/spokes/{i}/import",
+                        f"`import` is read only on a library pin; this pin is kind "
+                        f"{entry.get('kind', 'tool')!r}, so it is ignored",
+                    )
+                )
+
     if kind == "uncertainty-ensemble":
         names = document.get("parameter_names") or []
         point = document.get("point_estimate") or []

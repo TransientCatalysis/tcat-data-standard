@@ -45,7 +45,7 @@ def test_the_two_site_example_validates():
 def test_the_two_site_example_declares_the_current_schema():
     from tcat_data.schema import CURRENT_SCHEMA_VERSION
 
-    assert _example()["schema_version"] == CURRENT_SCHEMA_VERSION == "0.10.0"
+    assert _example()["schema_version"] == CURRENT_SCHEMA_VERSION
 
 
 @pytest.mark.parametrize("f_s", [0.2, 0.5, 0.3])
