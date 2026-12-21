@@ -5,7 +5,7 @@ version beside it (they have been separate numbers since 0.6.1); each heading no
 read from the release commits. The 2026-11-12 entry is a package release that leaves the
 standards at 0.12.0.
 
-## Package 0.15.0 (standards 0.15.0) — schema 0.11.0: a pin may name a third-party Python package (2026-12-21; awaits the PI's written approval)
+## Package 0.15.0 (standards 0.15.0) — schema 0.11.0: a pin may name a third-party Python package (2026-12-21; approved by the PI 2026-12-21)
 
 **Schema `0.11.0` is minted and `0.10.0` is frozen** (checksum manifest `tests/data/schema-0.10.0-frozen.sha256.json`). Additive and optional: every 0.10.0 record means the same under 0.11.0. The standards version and the package version both move to 0.15.0, as at every earlier schema mint. Requested for John Kitchin's discopt campaign (`tcat-campaign-identifiability-discopt`), whose record could name discopt, discopt-doe and discopt-mkm only as bare strings.
 
